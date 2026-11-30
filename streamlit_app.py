@@ -118,6 +118,27 @@ div[data-baseweb="select"] > div, div[data-testid="stNumberInput"] input {
     border-color: var(--line);
 }
 div[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 4px; }
+/* dropdown list stays light, even in dark mode */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="popover"] ul,
+div[data-baseweb="menu"],
+ul[role="listbox"] {
+    background: #FFFFFF !important;
+    color-scheme: light;
+}
+div[data-baseweb="popover"] li,
+ul[role="listbox"] li,
+ul[role="listbox"] [role="option"] {
+    background: #FFFFFF !important;
+}
+div[data-baseweb="popover"] li:hover,
+ul[role="listbox"] li:hover,
+ul[role="listbox"] [role="option"]:hover,
+ul[role="listbox"] [aria-selected="true"] {
+    background: var(--amber-soft) !important;
+}
+div[data-baseweb="select"] svg { fill: #000000 !important; }
 .out-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
 </style>
 """,
