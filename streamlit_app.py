@@ -17,32 +17,44 @@ st.markdown(
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root {
+    color-scheme: light;
     --paper: #EDF1F5;
-    --ink: #17212B;
-    --muted: #5B6773;
+    --ink: #000000;
+    --hover: #D90000;
     --navy: #16263F;
-    --teal: #0E7C86;
-    --teal-dark: #0A5E66;
     --amber: #E3A008;
-    --line: #CBD4DD;
+    --amber-soft: #FFE08A;
+    --line: #9AA7B4;
     --card: #FFFFFF;
 }
 
-html, body, .stApp, [class*="css"] {
-    font-family: 'IBM Plex Sans', sans-serif;
-    color: var(--ink);
-}
+html, body, .stApp { font-family: 'IBM Plex Sans', sans-serif; color-scheme: light; }
 .stApp { background: var(--paper); }
 .block-container { padding-top: 1.6rem; max-width: 1280px; }
 header[data-testid="stHeader"] { background: transparent; }
 
+/* ALL text black */
+[data-testid="stAppViewContainer"] *,
+div[data-baseweb="popover"] *,
+ul[role="listbox"] * {
+    color: #000000 !important;
+}
+
+/* text turns red on hover */
+[data-testid="stAppViewContainer"] :is(p, span, label, h1, h2, h3, h4, li, a, summary, button, small):hover,
+[data-testid="stAppViewContainer"] :is(p, span, label, h1, h2, h3, h4, li, a, summary, button, small):hover *,
+div[data-baseweb="popover"] li:hover,
+div[data-baseweb="popover"] li:hover * {
+    color: var(--hover) !important;
+}
+
 /* page banner */
 .banner {
-    background: var(--navy);
-    color: #F3F6FA;
-    padding: 1.6rem 2rem;
-    border-radius: 6px;
+    background: var(--card);
+    padding: 1.4rem 2rem;
+    border: 1px solid var(--line);
     border-left: 8px solid var(--amber);
+    border-radius: 6px;
     margin-bottom: 1.4rem;
 }
 .banner h1 {
@@ -52,17 +64,11 @@ header[data-testid="stHeader"] { background: transparent; }
     letter-spacing: -0.01em;
     margin: 0;
     padding: 0;
-    color: #F3F6FA;
 }
 
 /* section headings */
-h2, h3 {
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--navy);
-}
-h2 { border-bottom: 2px solid var(--navy); padding-bottom: 0.35rem; margin-bottom: 1rem; }
+h2, h3 { font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+h2 { border-bottom: 2px solid #000; padding-bottom: 0.35rem; margin-bottom: 1rem; }
 
 /* tabs as a segmented bar */
 div[data-baseweb="tab-list"] {
@@ -73,17 +79,8 @@ div[data-baseweb="tab-list"] {
     padding: 4px;
     width: fit-content;
 }
-button[data-baseweb="tab"] {
-    height: 2.4rem;
-    padding: 0 1.2rem;
-    border-radius: 4px;
-    color: var(--muted);
-    font-weight: 500;
-}
-button[data-baseweb="tab"][aria-selected="true"] {
-    background: var(--navy);
-    color: #FFFFFF;
-}
+button[data-baseweb="tab"] { height: 2.4rem; padding: 0 1.2rem; border-radius: 4px; font-weight: 500; }
+button[data-baseweb="tab"][aria-selected="true"] { background: var(--amber-soft); font-weight: 600; }
 div[data-baseweb="tab-highlight"], div[data-baseweb="tab-border"] { display: none; }
 
 /* each program sits on its own card */
@@ -96,46 +93,32 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 
 /* buttons */
 .stButton > button {
-    background: var(--teal);
-    color: #FFFFFF;
-    border: none;
+    background: var(--amber-soft);
+    border: 1.5px solid #000;
     border-radius: 4px;
     padding: 0.5rem 1.3rem;
-    font-weight: 500;
+    font-weight: 600;
 }
-.stButton > button:hover { background: var(--teal-dark); color: #FFFFFF; }
-.stButton > button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.stButton > button:hover { background: #FFF1C2; border-color: var(--hover); }
+.stButton > button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 
 /* code and output */
-div[data-testid="stCode"] pre, code {
+div[data-testid="stCode"], div[data-testid="stCode"] pre, div[data-testid="stCode"] code, pre, code {
+    background: #F4F6F8 !important;
     font-family: 'IBM Plex Mono', monospace !important;
     font-size: 0.86rem;
 }
-div[data-testid="stCode"] {
-    border: 1px solid var(--line);
-    border-radius: 4px;
-}
+div[data-testid="stCode"] { border: 1px solid var(--line); border-radius: 4px; }
 
 /* expander, inputs, tables */
-div[data-testid="stExpander"] {
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: #F7F9FB;
-}
+div[data-testid="stExpander"] { border: 1px solid var(--line); border-radius: 4px; background: #F7F9FB; }
 div[data-baseweb="select"] > div, div[data-testid="stNumberInput"] input {
+    background: #FFFFFF !important;
     border-radius: 4px;
     border-color: var(--line);
 }
-div[data-testid="stDataFrame"] {
-    border: 1px solid var(--line);
-    border-radius: 4px;
-}
-.out-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 0.3rem;
-}
+div[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 4px; }
+.out-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
 </style>
 """,
     unsafe_allow_html=True,
